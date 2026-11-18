@@ -2,7 +2,8 @@
 
 The binary inputs apklayer needs on a new machine, so it can be built and run without the LineageOS tree. Taken from the working arm64 setup
 (the UTM test VM's staged runtime; LineageOS 24 `gsi_arm64 userdebug`, Android 17 tree, Robolectric `android-all` for SDK 36). `MANIFEST` names the
-commit of `main` they match. How to use them: `docs/INSTALL.md` in `main`.
+commit of `main` they match. The ANGLE EGL/GLES libraries are tracked with the runtime in `main` at `runtime/angle/vendor/` and installed by Meson;
+they are not part of this AOSP prebuilts payload. How to use these prebuilts: `docs/INSTALL.md` in `main`.
 
 After cloning: `sh join-parts.sh` (files over 50 MB are split into 45 MB parts for GitHub's 100 MB file limit; it joins them and checks `SHA256SUMS-split`).
 
